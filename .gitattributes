@@ -1,0 +1,15 @@
+# Treat binaries as binary to avoid EOL or diff noise
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.exe binary
+*.zip binary
+*.blockmap binary
+
+# Enforce LF for common text files
+*.js text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf

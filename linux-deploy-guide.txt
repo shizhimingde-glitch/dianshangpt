@@ -1,0 +1,104 @@
+========================================
+Linux 远控服务器部署指南（国内镜像版）
+========================================
+
+【前提】
+- 一台 Ubuntu 22.04 Linux 服务器（腾讯云轻量 1核2G 即可）
+- 已通过 SSH 登录（root 用户）
+
+========================================
+第一步：安装 Docker（阿里云镜像源）
+========================================
+
+依次执行以下 4 条命令：
+
+命令1:
+curl -fsSL https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+命令2:
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+命令3:
+sudo apt-get update
+
+命令4:
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+
+验证（看到版本号就说明装好了）:
+docker --version
+
+========================================
+第二步：配置 Docker 镜像加速器
+========================================
+
+命令1:
+sudo mkdir -p /etc/docker
+
+命令2:
+sudo tee /etc/docker/daemon.json <<-'EOF'
+{
+  "registry-mirrors": [
+    "https://mirror.ccs.tencentyun.com",
+    "https://docker.m.daocloud.io"
+  ]
+}
+EOF
+
+命令3:
+sudo systemctl daemon-reload
+
+命令4:
+sudo systemctl restart docker
+
+========================================
+第三步：启动 guacd
+========================================
+
+命令:
+docker run -d --name guacd --restart always -p 4822:4822 guacamole/guacd
+
+验证（看到 guacamole/guacd 状态是 Up 就成功了）:
+docker ps
+
+========================================
+第四步：防火墙（腾讯云控制台操作）
+========================================
+
+腾讯云控制台 -> 轻量应用服务器 -> 防火墙规则 -> 添加规则:
+  协议: TCP
+  端口: 4822
+  来源: 填你业务服务器的 IP（不要填 0.0.0.0）
+
+========================================
+第五步：在系统中配置
+========================================
+
+1. 打开你的系统 -> 系统设置 -> 远控网关配置
+2. guacd 地址填: Linux 服务器的内网 IP（同 VPC）或公网 IP
+3. 端口填: 4822
+4. 点 测试连接 -> 看到成功
+5. 点 保存配置
+6. 去 数据库配置 tab 点 重启服务器
+
+========================================
+第六步：测试远控
+========================================
+
+1. 电脑列表 -> 编辑一台电脑 -> 填远程IP、用户名、密码、启用远控
+2. 点 控制 -> 进入远控页面 -> 点 连接
+3. 看到远程桌面画面
+
+========================================
+日常维护命令
+========================================
+
+查看 guacd 状态:   docker ps
+查看 guacd 日志:   docker logs guacd
+重启 guacd:        docker restart guacd
+停止 guacd:        docker stop guacd
+
+升级 guacd:
+docker pull guacamole/guacd
+docker stop guacd
+docker rm guacd
+docker run -d --name guacd --restart always -p 4822:4822 guacamole/guacd

@@ -1,0 +1,126 @@
+{
+  "name": "ecommerce-monitor-desktop",
+  "version": "4.2.0",
+  "description": "电商监控平台管理控制台",
+  "main": "bootstrap.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "set NODE_ENV=development && electron .",
+    "prebuild": "node -e \"require('fs').copyFileSync('main.js','_main.js')\"",
+    "prebuild:win": "node -e \"require('fs').copyFileSync('main.js','_main.js')\"",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.ecommerce.monitor",
+    "productName": "电商监控平台",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "bootstrap.js",
+      "_main.js",
+      "preload.js",
+      "manager.html",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".",
+        "to": "backend/electron",
+        "filter": [
+          "main.js",
+          "preload.js",
+          "manager.html"
+        ]
+      },
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "dist/**/*",
+          "node_modules/**/*",
+          "public/**/*",
+          "config/**/*",
+          "config.json",
+          ".env.production",
+          "package.json",
+          "!src",
+          "!src/**/*",
+          "!logs",
+          "!logs/**/*",
+          "!package-lock.json",
+          "!tsconfig.json",
+          "!*.log",
+          "!node_modules/.bin/**/*",
+          "!node_modules/.package-lock.json",
+          "!node_modules/@types/**/*",
+          "!node_modules/@tsconfig/**/*",
+          "!node_modules/ts-node/**/*",
+          "!node_modules/typescript/**/*",
+          "!node_modules/typeorm/browser/**/*",
+          "!node_modules/**/CHANGELOG*",
+          "!node_modules/**/changelog*",
+          "!node_modules/**/HISTORY*",
+          "!node_modules/**/*.cmd",
+          "!node_modules/**/*.ps1",
+          "!node_modules/**/*.md",
+          "!node_modules/**/*.map",
+          "!node_modules/**/test/**/*",
+          "!node_modules/**/tests/**/*",
+          "!node_modules/**/__tests__/**/*",
+          "!node_modules/**/docs/**/*",
+          "!node_modules/**/doc/**/*",
+          "!node_modules/**/example/**/*",
+          "!node_modules/**/examples/**/*",
+          "!node_modules/**/.github/**/*",
+          "!node_modules/**/benchmark/**/*",
+          "!node_modules/**/coverage/**/*",
+          "!node_modules/**/*.tsbuildinfo",
+          "!node_modules/**/.eslintrc*",
+          "!node_modules/**/.prettierrc*",
+          "!node_modules/**/tsconfig*.json",
+          "!node_modules/**/jest.config*",
+          "!node_modules/**/karma.conf*",
+          "!node_modules/**/Makefile",
+          "!node_modules/**/Gruntfile*",
+          "!node_modules/**/Gulpfile*",
+          "!node_modules/**/appveyor.yml",
+          "!node_modules/**/.travis.yml",
+          "!node_modules/**/LICENSE*",
+          "!node_modules/**/license*",
+          "!node_modules/**/LICENCE*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "compression": "maximum",
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "include": "installer.nsh",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "电商监控系统",
+      "installerSidebar": null,
+      "differentialPackage": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "electron-log": "^5.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+# Node / JS
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+public/dist/
+frontend/**/dist/
+frontend/**/build/
+electron/dist-electron/
+deploy-package/
+
+# Electron / installers / binaries
+*.exe
+*.msi
+*.zip
+*.7z
+*.blockmap
+installer.nsh
+
+# Backend compiled / TypeScript artifacts
+backend/dist/
+*.tsbuildinfo
+*.js.map
+*.map
+
+# Logs & temp
+logs/
+*.log
+tmp/
+temp/
+.cache/
+node_modules/.cache/
+.vite/
+.parcel-cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+config.json.local
+credentials.json
+secrets/
+*.pem
+*.key
+*.pfx
+
+# Lockfiles (optional - exclude if you don't want to upload lockfiles)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Database / large artifacts
+*.bak
+*.bak.*
+*.sql.zip

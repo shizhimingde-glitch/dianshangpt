@@ -1,0 +1,9 @@
+{
+  "db.host": "",
+  "db.port": "1433",
+  "db.database": "",
+  "db.username": "",
+  "db.password": "",
+  "guacd.host": "",
+  "guacd.port": "4822"
+}

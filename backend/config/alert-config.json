@@ -1,0 +1,6 @@
+{
+  "level1Threshold": 1,
+  "level2Threshold": 2,
+  "level2RiseRate": 0.1,
+  "bypassKeywords": []
+}

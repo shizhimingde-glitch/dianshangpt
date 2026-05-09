@@ -1,0 +1,4 @@
+{
+  "retentionDays": 90,
+  "autoCleanup": false
+}
